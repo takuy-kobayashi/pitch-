@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【実戦マニュアル】切り返しスクリプト＆テクニック対照表</title>
+    <style>
+        :root {
+            --primary-color: #0052cc;
+            --text-main: #172b4d;
+            --text-sub: #5e6c84;
+            --bg-body: #f4f5f7;
+            --bg-card: #ffffff;
+            --border-color: #dfe1e6;
+            --warning-border: #de350b;
+            --warning-bg: #ffebe6;
+            --warning-text: #bf2600;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 96%;
+            max-width: 1800px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-left: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid var(--text-sub);
+        }
+
+        .purpose-box {
+            background-color: var(--bg-body);
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background-color: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        .warning-title {
+            font-weight: 700;
+            color: var(--warning-text);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* 表頭（ヘッダー）のデザイン */
+        .section-header {
+            display: grid;
+            grid-template-columns: 55fr 60px 45fr;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-sub);
+            padding: 10px 0;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+        .header-left { padding-left: 15px; }
+        .header-right { padding-left: 15px; }
+
+        /* スクリプトと解説を結ぶグリッド行 */
+        .interactive-row {
+            display: grid;
+            grid-template-columns: 55fr 60px 45fr;
+            align-items: start; /* 開始位置（高さ）を完全に一致させる */
+            margin-bottom: 20px;
+            padding: 15px 0;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        /* マウスホバー時に行全体をハイライトして連動性を強調 */
+        .interactive-row:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* 左側：スクリプトエリア */
+        .script-pane {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            font-size: 15px;
+            line-height: 2.0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        /* 右側：解説エリア */
+        .explain-pane {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            font-size: 14px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        /* 中央：接続線エリア */
+        .connect-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 50px;
+            position: relative;
+        }
+
+        /* 点線で左右を結合 */
+        .connect-line::after {
+            content: "";
+            width: 100%;
+            border-bottom: 2px dashed #板b3bac5;
+            border-color: #c1c7d0;
+        }
+
+        /* 共通バッジ（色は統一し、数字で識別） */
+        .num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--text-main);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            margin-right: 8px;
+            flex-shrink: 0;
+            vertical-align: middle;
+        }
+
+        .tech-title {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .highlight-text {
+            background-color: #f0f0f0;
+            font-weight: 700;
+            padding: 2px 4px;
+            border-radius: 4px;
+            border-bottom: 2px solid var(--text-sub);
+        }
+
+        .select-phrase {
+            background-color: #fafbfc;
+            border: 1px dashed #b3bac5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            margin-bottom: 15px;
+            padding: 0 15px;
+            line-height: 1.8;
+        }
+
+        /* レスポンシブ対応（画面幅が狭いときは自動で縦並びに崩す） */
+        @media (max-width: 992px) {
+            .section-header { display: none; }
+            .interactive-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                border-bottom: 1px solid var(--border-color);
+                padding: 20px 0;
+            }
+            .connect-line { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>【実戦マニュアル】問い合わせ内容別の切り返しスクリプト＆テクニック対照表</h1>
+    
+    <h2>目的</h2>
+    <div class="purpose-box">
+        <p>受電時に窓口では詳細が答えづらい質問（塾の雰囲気、学校別のテスト対策など）を受けた際、顧客の不安を解消しながらスムーズに<span style="font-weight:700; color:var(--primary-color);">「面談（学習相談）の日時設定」へ誘導する</span>ための構成です。左側のトークに対して、右側で「なぜこの言い方をするのか」の意図を高さを合わせて紐解いています。</p>
+    </div>
+
+    <h2>注意点</h2>
+    <div class="warning-box">
+        <div style="margin-bottom: 10px;">
+            <span class="warning-title">■ 「答えられないから断る」のではない（※超重要）</span>
+            <p style="margin: 0; font-size: 14px;">「わかりません」と突き放すためのスクリプトではありません。「教室ごとに細かく最適化しているからこそ、一番詳しい教室長から生の声を聞いたほうが確実でメリットがある」という、前向きな理由でバトンタッチするためのトークです。</p>
+        </div>
+        <div>
+            <span class="warning-title">■ 安心感の提示であって、キャンセルを推奨するわけではない</span>
+            <p style="margin: 0; font-size: 14px;">「キャンセルもできる」と伝えるのは、顧客に逃げ道を作ってその場でのアポ離脱を防ぐための安心材料です。弱気になってこちらからキャンセルを勧めるようなニュアンスにならないよう注意してください。</p>
+        </div>
+    </div>
+
+    <h2>パターンA：学校対策やイベントについて聞かれた場合</h2>
+    
+    <div class="section-header">
+        <div class="header-left">発話スクリプト</div>
+        <div></div>
+        <div class="header-right">対応するテクニックと解説</div>
+    </div>
+
+    <div class="intro-text">
+        「〇〇中学校のテスト対策についてですね。お調べいたします。
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">1</span>実は、近鄰の中学校の情報やイベントに関しては、本当に多くの方から同じようにご質問をいただいておりまして、皆さんに共通してお伝えしているのですが、当塾では、通われている学校のテスト傾向や直近のスケジュールに合わせて、教室ごとにかなり細かく内容を変えてご案内をしております。</span>
+            <br><br>
+            そのため、どうしても私ども受付窓口からは <span class="select-phrase">（全体的なご案内しかできなくなってしまいまして / 表面的なお話をするよりも）</span>、実際の学校の出題傾向を一番よく知っている『担当の教室長』から、直接お話しさせていただくのが一番確実でございます。
+            <br><br>
+            ですので〇〇様、まずは実際に教室を見ていただく『学習相談のご都合の良い日時』を、一つお取りさせていただきますね。
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">1</span>「みんな聞いてますよ」話法（安心感と大義名分）</div>
+            「他のみなさんも同じように気にされています」と伝えることで、顧客に「自分だけが細かいことを気にしているわけではない」という安心感を与えます。同時に「一律の機械的な対応ではなく、個別対応にこだわっている素晴らしい塾だからこそ、窓口では安易に答えられない」というポジティブな大義名分を成立させます。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">2</span>ただ、〇〇様がおっしゃる通り、中の雰囲気や詳しい内容が何も分からない状態のまま、いきなりお時間をいただくというのも、ご不安やご負担が大きいかと思います。</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">2</span>100%の共感（警戒心の解除）</div>
+            アポを打診した直後に、顧客の心に必ず浮かぶ「よく分かりもしないのに、いきなり行くのはハードルが高いな」という本音を、こちらから先回りして言語化し、完全に肯定します。味方だと認識してもらうことで、ISに対する敵対心や警戒心を一瞬で消し去ります。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">3</span>一度日時を決めさせていただきますと、当日より前に、担当の教室長から一度ご挨拶のお電話が入る仕組みとなっておりまして、そのときに、事前にざっくりとした全体像やご状況だけでもお伝えできればお応えできる部分もあると思いますので、当日もより安心してお越しいただけるかと思います。</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">3</span>事前連絡（前電）の特権化</div>
+            教室長から入る事前連絡を、単なる「事務手続きの確認電話」ではなく、「行く前に疑問をざっくり解消できるチャンス」「当日安心して行くためのサポート」という顧客側のメリットに転換します。「じゃあ、行く前にその電話でちょっと聞いて判断すればいいか」と思わせることで、アポ確定への心理的ハードルを劇的に下げます。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">4</span>もちろん、ご予約の変更やキャンセルはお電話で一言伝えていただければいつでもできますので、その点はご安心くださいね。</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">4</span>出口戦略（いつでもキャンセル可能）</div>
+            「もし嫌ならいつでもやめられる」という逃げ道をあえて提示することで、今この場で日時を決めることへの重圧をなくします。顧客が抱く「縛られるかもしれない」というリスクを排除するための、アポの離脱を防ぐ強力な安全弁です。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">5</span>まずはベースとなる、ご見学（ご相談）の日時をお調べしますね。今週でしたら、〇日（曜日）か〇日（曜日）のどちらがご都合よろしいですか？」</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">5</span>二者択一のクローズ（主導権の維持）</div>
+            キャンセルの案内で顧客をリラックスさせた直後、間髪入れずに具体的な日時を提示します。「どうしますか？」と相手に考えさせて委ねるのではなく、「AかBか」の選択肢を出すことで会話の主導権を握り続け、スムーズな決定を促します。
+        </div>
+    </div>
+
+
+    <h2>パターンB：教室の雰囲気や通塾生徒について聞かれた場合</h2>
+    
+    <div class="section-header">
+        <div class="header-left">発話スクリプト</div>
+        <div></div>
+        <div class="header-right">対応するテクニックと解説</div>
+    </div>
+
+    <div class="intro-text">
+        「教室の雰囲気や、同じ学校のお子様が通われているかですね。
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">1</span>実は、そういった教室内の様子に関しては、非常に多くの方から同じようにご質問をいただいておりまして、皆さんに共通してお伝えしているのですが、教室の様子や生徒様の状況は常に変動しておりまして、教室によっても雰囲気が大きく異なります。</span>
+            <br><br>
+            そのため、どうしても私ども受付窓口からは <span class="select-phrase">（抽象的なお話しかできなくなってしまいまして / 表面的なお話をするよりも）</span>、現在の教室の状況を一番リアルタイムに把握している『担当の教室長』から、直接お話しさせていただくのが一番安心かと思います。
+            <br><br>
+            ですので〇〇様、まずは実際に教室を見ていただく『学習相談のご都合の良い日時』を、一つお取りさせていただきますね。
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">1</span>流動性・専門性の提示</div>
+            「常に状況が変動する」「リアルタイムな現場の様子」という表現を用いることで、データだけでは語れない価値が現場にあることを強調します。それにより、窓口が答えない理由を「不親切」から「正確性を期すためのプロとしての配慮」へと昇華させます。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">2</span>ただ、〇〇様がおっしゃる通り、中の雰囲気や詳しい内容が何も分からない状態のまま、いきなりお時間をいただくというのも、ご不安やご負担が大きいかと思います。</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">2</span>100%の共感（警戒心の解除）</div>
+            パターンAと同様、アポ獲得の最大の壁である「見えない場所へ赴く不安」を完全に肯定し、相手の心理的防壁を優しく下ろします。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">3</span>一度日時を決めさせていただきますと、当日より前に、担当の教室長から一度ご挨拶のお電話が入る仕組みとなっておりまして、そのときに、事前にざっくりとした全体像やご状況だけでもお伝えできればお応えできる部分もあると思いますので、当日もより安心してお越しいただけるかと思います。</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">3</span>事前連絡（前電）の特権化</div>
+            教室長からの電話を「事前ヒアリングによるミスマッチ防止のステップ」として位置づけ、「当日行く前に一度声を聞いて、合わなそうならやめればいい」という気楽な動機付けを行います。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">4</span>もちろん、ご予約の変更やキャンセルはお電話で一言伝えていただければいつでもできますので、その点はご安心くださいね。</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">4</span>出口戦略（いつでもキャンセル可能）</div>
+            「決める」ことへの恐怖心を取り除き、「いつでも元に戻せる一時的な枠の確保」であると認識させることで、今すぐイエスと言うハードルを最小化します。
+        </div>
+    </div>
+
+    <div class="interactive-row">
+        <div class="script-pane">
+            <span class="highlight-text"><span class="num-badge">5</span>まずはベースとなる日時の枠からお調べいたしますね。今週でしたら、〇日（曜日）か〇日（曜日）のどちらがご都合よろしいですか？」</span>
+        </div>
+        <div class="connect-line"></div>
+        <div class="explain-pane">
+            <div class="tech-title"><span class="num-badge">5</span>二者択一のクローズ（主導権の維持）</div>
+            最後は「行くか・行かないか」ではなく「〇日か〇日か」という、アポに行くことを前提としたスケジュール確認に絞り込み、迷う隙を与えずに着地させます。
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
